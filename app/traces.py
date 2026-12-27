@@ -72,7 +72,7 @@ async def verify_runs(client, runs):
                 )
             except LangSmithNotFoundError:
                 continue  # Ingestion can lag behind flush.
-            status = getattr(record.status, "value", record.status)
+            status = str(getattr(record.status, "value", record.status)).upper()
             if status == "PENDING":
                 continue
             if str(record.id) != str(run.id) or status != expected:
