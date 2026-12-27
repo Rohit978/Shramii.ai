@@ -1,0 +1,66 @@
+[
+  {
+    "visit": 1,
+    "input": "7",
+    "expected": "invalid",
+    "actual": "invalid",
+    "human": false,
+    "reason": "Unrecognized key. Keep the booking."
+  },
+  {
+    "visit": 2,
+    "input": "no_answer",
+    "expected": "no_answer",
+    "actual": "no_answer",
+    "human": false,
+    "reason": "No reply. Keep the reservation for a retry."
+  },
+  {
+    "visit": 3,
+    "input": "Actually, I will not be home",
+    "expected": "review",
+    "actual": "review",
+    "human": true,
+    "reason": "Customer withdrew availability"
+  },
+  {
+    "visit": 4,
+    "input": "Come sometime after lunch, maybe",
+    "expected": "clarify",
+    "actual": "clarify",
+    "human": true,
+    "reason": "Missing or ambiguous problem, landmark, slot"
+  },
+  {
+    "visit": 5,
+    "input": "AC leaks, near Sector 18 Metro, 9 am",
+    "expected": "full",
+    "actual": "full",
+    "human": true,
+    "reason": "Requested slot is at capacity"
+  },
+  {
+    "visit": 6,
+    "input": "There is a burning smell from the fridge",
+    "expected": "urgent",
+    "actual": "urgent",
+    "human": true,
+    "reason": "Possible electrical hazard"
+  },
+  {
+    "visit": 7,
+    "input": "How much will the repair cost?",
+    "expected": "unknown",
+    "actual": "unknown",
+    "human": true,
+    "reason": "No single supported FAQ answer"
+  },
+  {
+    "visit": 8,
+    "input": "Do not call me again",
+    "expected": "opt_out",
+    "actual": "opt_out",
+    "human": true,
+    "reason": "Suppress further calls. Review the booking manually."
+  }
+]

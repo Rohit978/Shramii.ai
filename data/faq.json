@@ -1,0 +1,42 @@
+[
+  {
+    "id": "inspection",
+    "keys": [
+      "inspection fee",
+      "inspection charge",
+      "visit fee",
+      "visit charge",
+      "checking charge",
+      "जांच शुल्क",
+      "विजिट चार्ज",
+      "visit ka charge"
+    ],
+    "answer": "The inspection fee is ₹299. Parts and repair work need a separate estimate.",
+    "hi": "जांच शुल्क ₹299 है। पुर्जों और मरम्मत का अनुमान अलग मिलेगा।"
+  },
+  {
+    "id": "change",
+    "keys": ["rescheduling fee", "reschedule fee", "change fee", "समय बदलने का शुल्क"],
+    "answer": "Changing a time slot is free before dispatch.",
+    "hi": "टेक्नीशियन निकलने से पहले समय बदलना मुफ्त है।"
+  },
+  {
+    "id": "hours",
+    "keys": [
+      "working hours",
+      "time slots",
+      "visit times",
+      "available times",
+      "कौन से समय",
+      "कितने बजे"
+    ],
+    "answer": "Visits start at 09:00, 11:00, 14:00 or 16:00 IST, subject to availability.",
+    "hi": "उपलब्धता के अनुसार समय सुबह 9, 11, दोपहर 2 या शाम 4 बजे है।"
+  },
+  {
+    "id": "payment",
+    "keys": ["payment methods", "pay by upi", "accept upi", "pay cash", "भुगतान", "यूपीआई"],
+    "answer": "You can pay by UPI or cash after the visit.",
+    "hi": "आप विजिट के बाद यूपीआई या नकद भुगतान कर सकते हैं।"
+  }
+]

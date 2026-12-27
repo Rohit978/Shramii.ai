@@ -1,0 +1,53 @@
+[
+  {
+    "id": "01a2b7d5-980f-7620-9ec8-7fa3408f8896",
+    "name": "Confirmed repair",
+    "inputs": {
+      "visit": 1,
+      "choice": "1",
+      "reply": "AC leaks, near City Mall, 9 am",
+      "event_id": "27cfb12a-c842-4dde-b4bc-be450730c4ad"
+    },
+    "outputs": {
+      "status": "confirmed",
+      "message": "Your visit is confirmed for tomorrow at 09:00.",
+      "reason": "Customer requested an available time at 09:00",
+      "details": {
+        "problem": "AC leaks",
+        "landmark": "City Mall",
+        "slot": "09:00"
+      },
+      "human": false,
+      "transcript": [
+        "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.",
+        "1",
+        "You chose to confirm. Please share the appliance fault, a nearby landmark and a time (09:00, 11:00, 14:00 or 16:00).",
+        "AC leaks, near City Mall, 9 am",
+        "Your visit is confirmed for tomorrow at 09:00."
+      ],
+      "route": [
+        "calling",
+        "detail",
+        "decision"
+      ],
+      "refill": null
+    },
+    "started": "2026-12-27T14:09:18.351894+00:00",
+    "ended": "2026-12-27T14:09:23.759805+00:00",
+    "error": null
+  },
+  {
+    "id": "01a2b7d5-ad30-702a-8bf8-c217983a62ab",
+    "name": "Rejected conflicting retry",
+    "inputs": {
+      "visit": 1,
+      "choice": "2",
+      "reply": "AC leaks, near City Mall, 9 am",
+      "event_id": "27cfb12a-c842-4dde-b4bc-be450730c4ad"
+    },
+    "outputs": {},
+    "started": "2026-12-27T14:09:23.760190+00:00",
+    "ended": "2026-12-27T14:09:23.764636+00:00",
+    "error": "ValueError: Event ID already used for a different response"
+  }
+]

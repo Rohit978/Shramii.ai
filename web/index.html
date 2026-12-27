@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Relay · Repair desk</title>
+  <link rel="stylesheet" href="/style.css" />
+  <header>
+    <div class="wrap bar">
+      <div class="brand">
+        <span class="mark"><i></i><i></i><i></i><i></i><i></i></span>Relay
+      </div>
+      <span class="sub">Repair desk</span><span class="grow"></span> <span id="model"></span
+      ><button id="reset">New run</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="bar top">
+      <div>
+        <h1>Visit schedule</h1>
+        <p id="date">Connecting to the dispatch board…</p>
+      </div>
+      <button class="primary" id="replay">Run 8 test cases</button>
+    </div>
+    <div id="notice" role="status"></div>
+    <div id="capacity" aria-label="Remaining technician slots"></div>
+    <div class="layout">
+      <section>
+        <nav>
+          <button data-view="schedule">Schedule</button><button data-view="log">Call log</button
+          ><button data-view="human">Handoffs</button><button data-view="db">Databases</button>
+        </nav>
+        <div id="content"></div>
+      </section>
+      <aside>
+        <h2>Simulate a call</h2>
+        <form id="form">
+          <label for="customer">Customer</label
+          ><select id="customer" required></select>
+          <div class="bubble">
+            Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
+          </div>
+          <label for="choice">Customer response</label>
+          <select id="choice">
+            <option value="1">1 · Confirm</option>
+            <option value="2">2 · Cancel</option>
+            <option value="3">3 · Reschedule</option>
+            <option value="7">7 · Invalid key</option>
+            <option value="no_answer">No answer</option>
+            <option value="custom">Other key</option>
+          </select>
+          <input id="key" aria-label="Other key" maxlength="24" hidden />
+          <div id="follow">
+            <p id="availability" role="status"></p>
+            <label for="reply">Fault, landmark and preferred time</label>
+            <textarea
+              id="reply"
+              maxlength="600"
+              rows="3"
+              placeholder="Type a reply in Hindi or English"
+            ></textarea>
+            <div class="examples">
+              <button type="button" data-sample="en">English</button
+              ><button type="button" data-sample="hi">हिन्दी</button
+              ><button type="button" data-sample="faq">Ask about fees</button>
+            </div>
+          </div>
+          <button class="primary send">Process call</button>
+        </form>
+        <div id="result" aria-live="polite"></div>
+      </aside>
+    </div>
+  </main>
+  <script src="/desk.js"></script>
+</html>

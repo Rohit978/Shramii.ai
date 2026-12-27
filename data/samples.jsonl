@@ -1,0 +1,10 @@
+{"input": "AC leaks, near City Mall, 9 am", "output": {"problem": "AC leaks", "landmark": "City Mall", "slot": "09:00"}}
+{"input": "Washer stopped, beside Gate 3, 11 am", "output": {"problem": "Washer stopped", "landmark": "Gate 3", "slot": "11:00"}}
+{"input": "Fridge not cooling, opposite Metro, 2 pm", "output": {"problem": "Fridge not cooling", "landmark": "Metro", "slot": "14:00"}}
+{"input": "Oven broken, near Rose Park, 4 pm", "output": {"problem": "Oven broken", "landmark": "Rose Park", "slot": "16:00"}}
+{"input": "Fridge noisy, near School, after lunch maybe", "output": {"problem": "Fridge noisy", "landmark": "School", "slot": null}}
+{"input": "फ्रिज ठंडा नहीं कर रहा, मंदिर के पास, शाम 4 बजे", "output": {"problem": "फ्रिज ठंडा नहीं कर रहा", "landmark": "मंदिर", "slot": "16:00"}}
+{"input": "एसी खराब है, पार्क के सामने, सुबह 9 बजे", "output": {"problem": "एसी खराब है", "landmark": "पार्क", "slot": "09:00"}}
+{"input": "मशीन बंद है, स्कूल के पास, 11 बजे", "output": {"problem": "मशीन बंद है", "landmark": "स्कूल", "slot": "11:00"}}
+{"input": "एसी से पानी आ रहा है, बैंक के पास, दोपहर 2 बजे", "output": {"problem": "एसी से पानी आ रहा है", "landmark": "बैंक", "slot": "14:00"}}
+{"input": "फ्रिज खराब है, सुबह 9 बजे", "output": {"problem": "फ्रिज खराब है", "landmark": null, "slot": "09:00"}}
