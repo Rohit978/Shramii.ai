@@ -1,8 +1,10 @@
+import asyncio
 import json
 import os
 import sys
 
 from langsmith import Client, trace, tracing_context
+from langsmith.utils import LangSmithError, LangSmithNotFoundError
 
 from . import store
 from .flow import Call, process
@@ -56,6 +58,32 @@ def local_records():
     ]
 
 
+async def verify_runs(client, runs):
+    """Read both hosted runs before reporting any workspace URL."""
+    project = client.read_project(project_name=os.getenv("LANGSMITH_PROJECT") or "relay-demo")
+    verified = []
+    for run, expected in zip(runs, ("SUCCESS", "ERROR"), strict=True):
+        for delay in (0, 1, 2, 4, 8):
+            if delay:
+                await asyncio.sleep(delay)
+            try:
+                record = await client.runs.retrieve(
+                    run_id=run.id, project_id=project.id, selects=["ID", "STATUS"]
+                )
+            except LangSmithNotFoundError:
+                continue  # Ingestion can lag behind flush.
+            status = getattr(record.status, "value", record.status)
+            if status == "PENDING":
+                continue
+            if str(record.id) != str(run.id) or status != expected:
+                raise SystemExit(f"{run.name}: expected {expected}, received {status}.")
+            verified.append((run.name, status, run.get_url()))
+            break
+        else:
+            raise SystemExit(f"Could not verify {run.name} after upload. Check the project.")
+    return verified
+
+
 if __name__ == "__main__":
     if "--local" in sys.argv:
         print(json.dumps(local_records(), indent=2, ensure_ascii=False))
@@ -68,9 +96,16 @@ if __name__ == "__main__":
             "Set LANGSMITH_API_KEY and LANGSMITH_TRACING=true in .env first."
         )
     client = Client()
-    runs = examples(client)
-    client.flush(timeout=20)
-    for label, run in zip(["Confirmed", "Rejected"], runs):
-        run_id = run.id
-        print(label, run_id)
-        print(client.get_run_url(run=client.read_run(run_id)))
+    try:
+        runs = examples(client)
+        client.flush(timeout=20)
+        verified = asyncio.run(verify_runs(client, runs))
+    except LangSmithError as exc:
+        if "403" in str(exc) or "401" in str(exc):
+            raise SystemExit(
+                "LangSmith denied access. Check the API region and token "
+                "permissions for creating projects and writing and reading runs."
+            ) from None
+        raise SystemExit(f"Hosted traces unverified ({type(exc).__name__}). Check the upload logs.") from None
+    for name, status, url in verified:
+        print(name, status, url)

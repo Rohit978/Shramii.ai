@@ -123,6 +123,15 @@ docker compose exec desk python -m app.traces
 
 The script prints the two run IDs and their workspace URLs. Open the runs in the `relay-demo` project and create reviewer-accessible share links. Check their permissions before submitting. Workspace URLs by themselves may require your login. To inspect local summaries without an account, run `docker compose exec desk python -m app.traces --local` with tracing disabled.
 
+On Windows, after setting up `.env`, run `.\Generate-Traces.ps1` in PowerShell from the project folder. The launcher finds Docker Desktop even when its CLI is missing from PATH, starts the engine if needed, builds the services and runs the trace examples. Use `.\Generate-Traces.ps1 -CheckOnly` to validate local configuration without starting services or sending traces.
+
+### If LangSmith denies access
+
+1. Check the [LangSmith API settings](https://docs.langchain.com/langsmith/create-account-api-key). The default endpoint is US. For EU, APAC or AWS US, use `https://eu.api.smith.langchain.com`, `https://apac.api.smith.langchain.com` or `https://aws.api.smith.langchain.com` respectively.
+2. For a personal key with one workspace, leave `LANGSMITH_WORKSPACE_ID` unset. Only keys covering multiple workspaces need the target **Workspace ID** from **Settings → General**. Use a token with permissions to write traces and read back the project and runs. An ingestion-only key cannot verify the results.
+3. Run `.\Generate-Traces.ps1 -CheckAccess` to test project read access without building containers or uploading data. If it returns 401 or 403, check token expiry, membership and permissions in the selected workspace.
+4. Run `.\Generate-Traces.ps1` to rebuild with the updated settings. The script checks both hosted outcomes before printing workspace links. Share each trace from its Details menu and check the public links in a private browser window.
+
 ## Native Python setup
 
 Use Python 3.12 on x86-64 Linux or WSL with PostgreSQL 16 and MongoDB 7 running. Create an empty database and a PostgreSQL user with permission to create tables. Set both database URLs in `.env`. Include a database name in the MongoDB URI. On Debian or Ubuntu, the CPU wheel may need `libgomp1`.

@@ -30,6 +30,7 @@ services:
       MONGO_URL: mongodb://mongo:27017/relay
       LANGSMITH_TRACING: ${LANGSMITH_TRACING:-false}
       LANGSMITH_API_KEY: ${LANGSMITH_API_KEY:-}
+      LANGSMITH_WORKSPACE_ID: ${LANGSMITH_WORKSPACE_ID:-}
       LANGSMITH_PROJECT: ${LANGSMITH_PROJECT:-relay-demo}
       LANGSMITH_ENDPOINT: ${LANGSMITH_ENDPOINT:-https://api.smith.langchain.com}
     depends_on:
